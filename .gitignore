@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+*.pyc
+__pycache__/
+python_modules/
+.venv/
+.venv-workers/
+apps/api/src/vendor/
+.turbo/
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,55 @@
+name = "wtwt-api"
+main = "src/entry.py"
+compatibility_date = "2026-03-01"
+compatibility_flags = ["python_workers"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wtwt-db"
+database_id = "placeholder-replace-after-create"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "placeholder-cache-id"
+preview_id = "placeholder-cache-preview"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "placeholder-sessions-id"
+preview_id = "placeholder-sessions-preview"
+
+[[kv_namespaces]]
+binding = "QUOTA"
+id = "placeholder-quota-id"
+preview_id = "placeholder-quota-preview"
+
+[[r2_buckets]]
+binding = "STORAGE"
+bucket_name = "wtwt-storage"
+
+[[queues.producers]]
+binding = "TASK_QUEUE"
+queue = "wtwt-tasks"
+
+[[queues.consumers]]
+queue = "wtwt-tasks"
+max_batch_size = 10
+max_batch_timeout = 30
+
+[[services]]
+binding = "REALTIME"
+service = "wtwt-realtime"
+
+[triggers]
+crons = [
+  "0 0 * * *",
+  "*/15 * * * *",
+  "0 3 * * *",
+  "0 6 * * 1",
+]
+
+[env.staging]
+name = "wtwt-api-staging"
+
+[env.production]
+name = "wtwt-api"

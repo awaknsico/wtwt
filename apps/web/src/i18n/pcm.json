@@ -1,0 +1,76 @@
+{
+  "brand": "WTWT",
+  "tagline": "Beta Cinema for di Culture",
+  "nav": {
+    "home": "Home",
+    "catalog": "Films",
+    "circles": "Circles",
+    "watchParty": "Watch Party",
+    "submit": "Send Film",
+    "pricing": "Plans",
+    "profile": "My Profile",
+    "login": "Enter",
+    "register": "Join WTWT",
+    "logout": "Comot"
+  },
+  "common": {
+    "searchPlaceholder": "Find film, director, or vibe...",
+    "loading": "E dey load...",
+    "save": "Save am",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Change",
+    "submit": "Submit",
+    "clearAll": "Clear everything",
+    "viewAll": "See all",
+    "back": "Go back",
+    "share": "Share",
+    "copyLink": "Copy link",
+    "copied": "Don copy!",
+    "dataSaver": "Save Data",
+    "join": "Join",
+    "leave": "Comot",
+    "members": "pipu"
+  },
+  "home": {
+    "heroTitle": "Beta Cinema for di Culture",
+    "heroSubtitle": "Check out handpicked indie films, Naija & African classics, make you watch party live with your guys.",
+    "exploreCatalog": "Check Films",
+    "startWatching": "Start to Watch",
+    "trending": "Wetin Dey Hot Tonight",
+    "editorsPicks": "Oga Dem Pick",
+    "featuredCircles": "Top Circles"
+  },
+  "catalog": {
+    "title": "All Films",
+    "noResults": "No film match wetin you dey find.",
+    "filters": {
+      "genre": "Style",
+      "mood": "Vibe",
+      "format": "Format",
+      "country": "Kontri",
+      "language": "Language",
+      "era": "Time"
+    }
+  },
+  "auth": {
+    "loginTitle": "Welcome back, boss",
+    "registerTitle": "Open your account",
+    "email": "Email address",
+    "password": "Password",
+    "displayName": "Your name",
+    "continueWithGoogle": "Use Google enter",
+    "noAccount": "You never get account?",
+    "hasAccount": "You get account before?"
+  },
+  "errors": {
+    "generic": "Something no go well. Abeg try again.",
+    "unauthorized": "Abeg sign in first make you continue.",
+    "notFound": "We no see wetin you dey find.",
+    "network": "Network dey do somehow. Check your connection."
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "language": "Language"
+  }
+}

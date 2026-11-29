@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wtwt-green: #008751;
+  --color-wtwt-white: #FFFFFF;
+  --color-wtwt-dark: #0A0A0B;
+  --color-wtwt-surface: #161618;
+  --color-wtwt-border: #2A2A2D;
+  --color-wtwt-accent: #E5A100;
+  --color-wtwt-accent-soft: #E5A10020;
+  --color-wtwt-text: #E8E8E8;
+  --color-wtwt-muted: #888888;
+  --color-wtwt-error: #EF4444;
+  --color-wtwt-success: #22C55E;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}

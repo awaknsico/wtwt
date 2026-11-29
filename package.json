@@ -1,0 +1,21 @@
+{
+  "name": "wtwt",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "deploy": "turbo deploy",
+    "migrate:local": "cd apps/api && npx wrangler d1 execute wtwt-db --local --file",
+    "migrate:remote": "cd apps/api && npx wrangler d1 execute wtwt-db --file"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "wrangler": "^4.169.0"
+  },
+  "packageManager": "pnpm@9.15.0"
+}

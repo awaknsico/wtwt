@@ -1,0 +1,76 @@
+{
+  "brand": "WTWT",
+  "tagline": "Cinéma d'auteur pour la culture",
+  "nav": {
+    "home": "Accueil",
+    "catalog": "Catalogue",
+    "circles": "Cercles",
+    "watchParty": "Soirée Ciné",
+    "submit": "Soumettre",
+    "pricing": "Tarifs",
+    "profile": "Profil",
+    "login": "Connexion",
+    "register": "Rejoindre WTWT",
+    "logout": "Déconnexion"
+  },
+  "common": {
+    "searchPlaceholder": "Rechercher films, réalisateurs, ambiances...",
+    "loading": "Chargement...",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "submit": "Envoyer",
+    "clearAll": "Tout effacer",
+    "viewAll": "Voir tout",
+    "back": "Retour",
+    "share": "Partager",
+    "copyLink": "Copier le lien",
+    "copied": "Copié !",
+    "dataSaver": "Économie de données",
+    "join": "Rejoindre",
+    "leave": "Quitter",
+    "members": "membres"
+  },
+  "home": {
+    "heroTitle": "Cinéma d'auteur pour la culture",
+    "heroSubtitle": "Découvrez des films indépendants sélectionnés avec soin et organisez des séances en direct avec votre cercle.",
+    "exploreCatalog": "Explorer le catalogue",
+    "startWatching": "Commencer",
+    "trending": "Tendances ce soir",
+    "editorsPicks": "Choix de la rédaction",
+    "featuredCircles": "Cercles à la une"
+  },
+  "catalog": {
+    "title": "Catalogue de films",
+    "noResults": "Aucun film ne correspond à vos critères.",
+    "filters": {
+      "genre": "Genre",
+      "mood": "Ambiance",
+      "format": "Format",
+      "country": "Pays",
+      "language": "Langue",
+      "era": "Époque"
+    }
+  },
+  "auth": {
+    "loginTitle": "Bon retour",
+    "registerTitle": "Créer votre compte",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "displayName": "Nom d'affichage",
+    "continueWithGoogle": "Continuer avec Google",
+    "noAccount": "Vous n'avez pas de compte ?",
+    "hasAccount": "Vous avez déjà un compte ?"
+  },
+  "errors": {
+    "generic": "Une erreur est survenue. Veuillez réessayer.",
+    "unauthorized": "Veuillez vous connecter pour continuer.",
+    "notFound": "Contenu introuvable.",
+    "network": "Erreur réseau. Vérifiez votre connexion."
+  },
+  "footer": {
+    "rights": "Tous droits réservés.",
+    "language": "Langue"
+  }
+}

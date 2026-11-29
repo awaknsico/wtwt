@@ -1,0 +1,76 @@
+{
+  "brand": "WTWT",
+  "tagline": "Curated Cinema for the Culture",
+  "nav": {
+    "home": "Home",
+    "catalog": "Catalog",
+    "circles": "Circles",
+    "watchParty": "Watch Party",
+    "submit": "Submit Film",
+    "pricing": "Pricing",
+    "profile": "Profile",
+    "login": "Sign In",
+    "register": "Join WTWT",
+    "logout": "Sign Out"
+  },
+  "common": {
+    "searchPlaceholder": "Search films, directors, moods...",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "submit": "Submit",
+    "clearAll": "Clear all",
+    "viewAll": "View all",
+    "back": "Back",
+    "share": "Share",
+    "copyLink": "Copy link",
+    "copied": "Copied!",
+    "dataSaver": "Data Saver",
+    "join": "Join",
+    "leave": "Leave",
+    "members": "members"
+  },
+  "home": {
+    "heroTitle": "Curated Cinema for the Culture",
+    "heroSubtitle": "Discover handpicked indie films, African cinema gems, and host live watch parties with your circle.",
+    "exploreCatalog": "Explore Catalog",
+    "startWatching": "Start Watching",
+    "trending": "Trending Tonight",
+    "editorsPicks": "Editor's Picks",
+    "featuredCircles": "Featured Circles"
+  },
+  "catalog": {
+    "title": "Film Catalog",
+    "noResults": "No films match your filters.",
+    "filters": {
+      "genre": "Genre",
+      "mood": "Mood",
+      "format": "Format",
+      "country": "Country",
+      "language": "Language",
+      "era": "Era"
+    }
+  },
+  "auth": {
+    "loginTitle": "Welcome back",
+    "registerTitle": "Create your account",
+    "email": "Email address",
+    "password": "Password",
+    "displayName": "Display name",
+    "continueWithGoogle": "Continue with Google",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "unauthorized": "Please sign in to continue.",
+    "notFound": "We couldn't find what you're looking for.",
+    "network": "Network error. Check your connection."
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "language": "Language"
+  }
+}
