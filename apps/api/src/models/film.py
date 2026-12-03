@@ -37,6 +37,14 @@ class FilmResponse(BaseModel):
     genres: List[str] = []
     moods: List[str] = []
     languages: List[str] = []
+    content_warnings: List[str] = []
+
+
+class FilmDetailResponse(BaseModel):
+    """Single film detail response including related films."""
+
+    film: FilmResponse
+    related: List[FilmResponse] = []
 
 
 class FilmListResponse(BaseModel):

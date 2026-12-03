@@ -3,13 +3,24 @@
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
 
+def _normalize_py(val: Any) -> Any:
+    """Recursively convert Pyodide JsNull/JsUndefined sentinels to Python None."""
+    if val is None or type(val).__name__ in ("JsNull", "JsUndefined"):
+        return None
+    if isinstance(val, dict):
+        return {k: _normalize_py(v) for k, v in val.items()}
+    if isinstance(val, list):
+        return [_normalize_py(v) for v in val]
+    return val
+
+
 def _to_python(obj: Any) -> Any:
     """Convert a Pyodide JsProxy object to native Python types if applicable."""
     if obj is None:
         return None
     if hasattr(obj, "to_py"):
-        return obj.to_py()
-    return obj
+        obj = obj.to_py()
+    return _normalize_py(obj)
 
 
 class D1Client:

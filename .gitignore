@@ -1,4 +1,5 @@
 node_modules/
+z/
 dist/
 .wrangler/
 .dev.vars

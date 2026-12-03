@@ -1,13 +1,21 @@
 import React from 'react';
 import { X } from 'lucide-react';
 import { useCatalogStore } from '@/store/catalogStore';
-import { COUNTRIES, ERAS, FORMATS, GENRES, LANGUAGES, MOODS } from '@/utils/constants';
+import {
+  COUNTRIES,
+  ERAS,
+  FORMATS,
+  GENRES,
+  LANGUAGES,
+  MOODS,
+  type FilterOption,
+} from '@/utils/constants';
 import { Button } from '@/components/ui/Button';
 
 interface FilterSelectProps {
   label: string;
   value?: string;
-  options: readonly string[];
+  options: readonly FilterOption[];
   onChange: (value: string | undefined) => void;
 }
 
@@ -20,8 +28,8 @@ const FilterSelect: React.FC<FilterSelectProps> = ({ label, value, options, onCh
   >
     <option value="">{label}</option>
     {options.map((opt) => (
-      <option key={opt} value={opt.toLowerCase()}>
-        {opt}
+      <option key={opt.value} value={opt.value}>
+        {opt.label}
       </option>
     ))}
   </select>

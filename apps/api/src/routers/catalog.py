@@ -8,8 +8,13 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from db.d1 import get_db
 from env import get_env
 from middleware.auth import require_auth
-from models.film import FilmListResponse, FilmResponse
-from services.catalog_service import assemble_film_detail, build_catalog_query
+from models.film import FilmDetailResponse, FilmListResponse, FilmResponse
+from services.catalog_service import (
+    assemble_film_detail,
+    build_catalog_query,
+    enrich_films,
+    get_related_films,
+)
 from services.recommendation import get_recommendations
 from utils.pagination import paginate
 
@@ -25,8 +30,10 @@ async def list_catalog(
     provenance: Optional[str] = Query(None),
     country: Optional[str] = Query(None),
     lang: Optional[str] = Query(None),
+    language: Optional[str] = Query(None),
     era: Optional[str] = Query(None),
     q: Optional[str] = Query(None),
+    search: Optional[str] = Query(None),
     sort: str = Query("trending"),
     page: int = Query(1, ge=1),
     limit: int = Query(20, ge=1, le=100),
@@ -36,15 +43,18 @@ async def list_catalog(
     db = get_db(env)
     offset, clamped_limit = paginate(page, limit)
 
+    effective_q = q if q is not None else search
+    effective_lang = lang if lang is not None else language
+
     select_sql, count_sql, params = build_catalog_query(
         fmt=format,
         genre=genre,
         mood=mood,
         provenance=provenance,
         country=country,
-        lang=lang,
+        lang=effective_lang,
         era=era,
-        q=q,
+        q=effective_q,
         sort=sort,
         limit=clamped_limit,
         offset=offset,
@@ -55,7 +65,8 @@ async def list_catalog(
     total = int(count_row["total"]) if count_row else 0
 
     rows_res = await db.execute(select_sql, params)
-    items = [FilmResponse(**row) for row in rows_res.get("results", [])]
+    enriched_rows = await enrich_films(db, rows_res.get("results", []))
+    items = [FilmResponse(**row) for row in enriched_rows]
 
     return FilmListResponse(
         items=items,
@@ -81,7 +92,7 @@ async def get_trending(request: Request, limit: int = Query(20, ge=1, le=50)):
         "SELECT * FROM films WHERE is_published = 1 ORDER BY trending_score DESC LIMIT ?",
         [limit],
     )
-    rows = res.get("results", [])
+    rows = await enrich_films(db, res.get("results", []))
     if getattr(env, "CACHE", None) is not None:
         await env.CACHE.put(cache_key, json.dumps(rows), {"expirationTtl": 300})
 
@@ -96,7 +107,8 @@ async def get_new_releases(request: Request, limit: int = Query(20, ge=1, le=50)
         "SELECT * FROM films WHERE is_published = 1 ORDER BY published_at DESC, created_at DESC LIMIT ?",
         [limit],
     )
-    return [FilmResponse(**row) for row in res.get("results", [])]
+    rows = await enrich_films(db, res.get("results", []))
+    return [FilmResponse(**row) for row in rows]
 
 
 @router.get("/editors-picks", response_model=List[FilmResponse])
@@ -108,7 +120,8 @@ async def get_editors_picks(request: Request, limit: int = Query(20, ge=1, le=50
         "ORDER BY published_at DESC LIMIT ?",
         [limit],
     )
-    return [FilmResponse(**row) for row in res.get("results", [])]
+    rows = await enrich_films(db, res.get("results", []))
+    return [FilmResponse(**row) for row in rows]
 
 
 @router.get("/recommended", response_model=List[FilmResponse])
@@ -130,12 +143,13 @@ async def get_recommended_films(
         offset=offset,
         env=env,
     )
-    return [FilmResponse(**row) for row in rows]
+    enriched = await enrich_films(db, rows)
+    return [FilmResponse(**row) for row in enriched]
 
 
-@router.get("/{slug}", response_model=FilmResponse)
+@router.get("/{slug}", response_model=FilmDetailResponse)
 async def get_film_detail(slug: str, request: Request):
-    """Return detailed metadata for a single published film by slug."""
+    """Return detailed metadata for a single published film by slug plus related films."""
     db = get_db(get_env(request))
     film = await db.first(
         "SELECT * FROM films WHERE slug = ? AND is_published = 1",
@@ -147,4 +161,8 @@ async def get_film_detail(slug: str, request: Request):
             detail="Film not found",
         )
     enriched = await assemble_film_detail(db, film)
-    return FilmResponse(**enriched)
+    related_rows = await get_related_films(db, enriched, limit=4)
+    return FilmDetailResponse(
+        film=FilmResponse(**enriched),
+        related=[FilmResponse(**r) for r in related_rows],
+    )
