@@ -9,47 +9,59 @@ export interface WatchHistoryItem {
   progressSeconds: number;
 }
 
-export function getProfile(): Promise<{ user: User }> {
-  return apiFetch<{ user: User }>('/api/users/me');
+export function getProfile(): Promise<User> {
+  return apiFetch<User>('/api/users/profile');
 }
 
 export function updateProfile(data: {
   displayName?: string;
   bio?: string;
-}): Promise<{ user: User }> {
-  return apiFetch<{ user: User }>('/api/users/me', {
-    method: 'PATCH',
-    body: data,
+}): Promise<User> {
+  return apiFetch<User>('/api/users/profile', {
+    method: 'PUT',
+    body: {
+      display_name: data.displayName,
+      bio: data.bio,
+    },
   });
 }
 
-export function uploadAvatar(file: File): Promise<{ avatarUrl: string }> {
-  const formData = new FormData();
-  formData.append('avatar', file);
-  return apiFetch<{ avatarUrl: string }>('/api/users/me/avatar', {
-    method: 'POST',
-    body: formData,
+export async function uploadAvatar(file: File): Promise<{ avatarUrl: string }> {
+  const meta = await apiFetch<{ r2_key: string; public_url: string }>(
+    `/api/users/avatar?filename=${encodeURIComponent(file.name)}`,
+    { method: 'POST' }
+  );
+  await apiFetch<void>(`/api/users/avatar/upload/${meta.r2_key}`, {
+    method: 'PUT',
+    body: file,
+    headers: { 'Content-Type': file.type || 'application/octet-stream' },
   });
+  return { avatarUrl: meta.public_url };
 }
 
-export function getPublicProfile(id: string): Promise<{ user: User }> {
-  return apiFetch<{ user: User }>(`/api/users/${encodeURIComponent(id)}`);
+export function getPublicProfile(id: string): Promise<Partial<User>> {
+  return apiFetch<Partial<User>>(`/api/users/${encodeURIComponent(id)}/public`);
 }
 
-export function getWatchHistory(
+export async function getWatchHistory(
   page = 1
 ): Promise<{ items: WatchHistoryItem[]; hasMore: boolean }> {
-  return apiFetch<{ items: WatchHistoryItem[]; hasMore: boolean }>(
-    `/api/users/me/history?page=${page}`
+  const res = await apiFetch<{ items: WatchHistoryItem[]; limit: number }>(
+    `/api/users/watch-history?page=${page}`
   );
+  return {
+    items: res.items ?? [],
+    hasMore: (res.items?.length ?? 0) >= (res.limit ?? 20),
+  };
 }
 
 export function updatePreferences(data: {
   language?: string;
-  dataSaver?: boolean;
-}): Promise<{ user: User }> {
-  return apiFetch<{ user: User }>('/api/users/me/preferences', {
-    method: 'PATCH',
-    body: data,
+}): Promise<{ ok: boolean }> {
+  return apiFetch<{ ok: boolean }>('/api/users/preferences', {
+    method: 'PUT',
+    body: {
+      preferred_lang: data.language,
+    },
   });
 }

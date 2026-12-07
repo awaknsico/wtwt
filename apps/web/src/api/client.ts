@@ -43,8 +43,11 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
   const { body, headers, skipAuthRefresh = false, ...rest } = options;
 
   const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
+  const isBinaryBody =
+    (typeof Blob !== 'undefined' && body instanceof Blob) ||
+    (typeof ArrayBuffer !== 'undefined' && body instanceof ArrayBuffer);
   const requestHeaders: Record<string, string> = {
-    ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
+    ...(isFormData || isBinaryBody ? {} : { 'Content-Type': 'application/json' }),
     ...(headers as Record<string, string> | undefined),
   };
 
@@ -52,7 +55,12 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
     ...rest,
     credentials: 'include',
     headers: requestHeaders,
-    body: body === undefined ? undefined : isFormData ? (body as FormData) : JSON.stringify(body),
+    body:
+      body === undefined
+        ? undefined
+        : isFormData || isBinaryBody
+          ? (body as BodyInit)
+          : JSON.stringify(body),
   };
 
   const url = path.startsWith('http') ? path : `${API_BASE_URL}${path}`;

@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { updateProfile } from '@/api/users';
+import { Camera } from 'lucide-react';
+import { updateProfile, uploadAvatar } from '@/api/users';
 import { useAuth } from '@/hooks/useAuth';
 import { useDataSaver } from '@/hooks/useDataSaver';
 import { Avatar } from '@/components/ui/Avatar';
@@ -16,9 +17,15 @@ export default function Profile() {
   const { dataSaver, toggleDataSaver } = useDataSaver();
   const [displayName, setDisplayName] = useState(user?.displayName ?? '');
   const [bio, setBio] = useState(user?.bio ?? '');
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const updateMutation = useMutation({
     mutationFn: () => updateProfile({ displayName, bio }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['auth', 'me'] }),
+  });
+
+  const avatarMutation = useMutation({
+    mutationFn: (file: File) => uploadAvatar(file),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['auth', 'me'] }),
   });
 
@@ -37,7 +44,27 @@ export default function Profile() {
     <div className="mx-auto max-w-3xl px-4 py-8 space-y-6">
       <Card className="p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <Avatar src={user.avatarUrl} name={user.displayName} size="lg" />
+          <div className="relative">
+            <Avatar src={user.avatarUrl} name={user.displayName} size="lg" />
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) avatarMutation.mutate(file);
+              }}
+            />
+            <button
+              type="button"
+              aria-label="Upload avatar"
+              onClick={() => fileInputRef.current?.click()}
+              className="absolute -bottom-1 -right-1 rounded-full bg-wtwt-accent p-1.5 text-wtwt-dark shadow hover:opacity-90"
+            >
+              <Camera className="h-3.5 w-3.5" />
+            </button>
+          </div>
           <div>
             <h1 className="text-xl font-bold text-wtwt-text">{user.displayName}</h1>
             <p className="text-xs text-wtwt-muted">{user.email}</p>
